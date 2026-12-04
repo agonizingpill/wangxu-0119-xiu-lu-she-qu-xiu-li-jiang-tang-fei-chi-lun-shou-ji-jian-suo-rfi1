@@ -12,7 +12,7 @@
     python3 -m app call search --role viewer --body '{"query":"hobbnig watermill","contact":true}'
     python3 -m app call edition-report --role operator --body '{"edition":"ED-FIRST"}'
 
-demo 在临时数据库演示字母换位、实物隔离后的课堂签认拒绝和替代展示。SQLite WAL 保留正常运行的展签、手记、搜索及课堂状态。索引流程见 [检索发布](docs/edition.md)，日常器材操作见 [课堂实物](docs/lesson.md)。
+demo 在临时数据库演示字母换位、实物隔离后的课堂签认拒绝和替代展示。SQLite WAL 保留正常运行的展签、手记、搜索及课堂状态。索引流程见 [检索发布](docs/edition.md)，日常器材操作见 [课堂实物](docs/lesson.md)，同俗名辨认见 [辨认俗名](docs/identification.md)。
 
 ## Docker
 

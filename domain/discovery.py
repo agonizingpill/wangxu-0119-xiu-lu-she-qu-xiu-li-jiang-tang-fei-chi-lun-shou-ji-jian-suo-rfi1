@@ -110,6 +110,7 @@ def current(conn):
 
 
 def search(conn,body,_role):
+    from domain import identification
     query=Query.read(body)
     active=current(conn)
     matches=rank(conn,active["code"],query)
@@ -119,7 +120,9 @@ def search(conn,body,_role):
     ).lastrowid
     conn.executemany("INSERT INTO search_hits VALUES(?,?,?,?,?)",
                      [(key,r["entry"],i,r["relevance"],r["revision"]) for i,r in enumerate(matches,1)])
-    return {"search":key,"edition":active["code"],"generation":active["generation"],"matches":matches}
+    followup=identification.fresh(conn,key)
+    return {"search":key,"edition":active["code"],"generation":active["generation"],
+            "matches":matches,"followup":followup}
 
 
 def receipt(conn,body,_role):

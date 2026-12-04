@@ -1,5 +1,5 @@
 """Declare registrar, conservator, and classroom service commands."""
-from domain import discovery, editions, lessons, notebooks, specimens
+from domain import discovery, editions, identification, lessons, notebooks, specimens
 
 ALL=("admin","operator","viewer")
 DESK=("admin","operator")
@@ -25,6 +25,8 @@ OPERATIONS={
     "edition-impacts":(editions.impacts,DESK),
     "search":(discovery.search,ALL),
     "search-receipt":(discovery.receipt,ALL),
+    "clue-question":(identification.start,ALL),
+    "clue-answer":(identification.answer,ALL),
     "kit-assemble":(lessons.assemble,DESK),
     "kit-inspect":(lessons.inspect,DESK),
     "kit-confirm":(lessons.close,DESK),
@@ -34,4 +36,5 @@ OPERATIONS={
 }
 
 NO_REPLAY={"specimen","specimens","notebook-timeline","source-eligible","edition-report","search","search-receipt",
-           "kit-inspect","kit-observations","notebook-compare","notebook-sources","edition-impacts"}
+           "kit-inspect","kit-observations","notebook-compare","notebook-sources","edition-impacts",
+           "clue-question","clue-answer"}
